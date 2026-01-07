@@ -1,0 +1,82 @@
+{
+	"name": "directus-extension-immich",
+	"description": "Please enter a description for your extension",
+	"icon": "extension",
+	"version": "1.0.0",
+	"keywords": [
+		"directus",
+		"directus-extension",
+		"directus-extension-bundle"
+	],
+	"type": "module",
+	"files": [
+		"dist"
+	],
+	"directus:extension": {
+		"type": "bundle",
+		"host": "^10.10.0",
+		"path": {
+			"app": "dist/app.js",
+			"api": "dist/api.js"
+		},
+		"entries": [
+			{
+				"type": "interface",
+				"name": "asset-picker",
+				"source": "src/asset-picker/index.ts"
+			},
+            {
+                "type": "interface",
+                "name": "asset-picker-multiple",
+                "source": "src/asset-picker-multiple/index.ts"
+            },
+			{
+				"type": "interface",
+				"name": "album-picker",
+				"source": "src/album-picker/index.ts"
+			},
+            {
+                "type": "interface",
+                "name": "album-picker-multiple",
+                "source": "src/album-picker-multiple/index.ts"
+            },
+			{
+				"type": "display",
+				"name": "album-display",
+				"source": "src/album-display/index.ts"
+			},
+            {
+                "type": "endpoint",
+                "name": "proxy",
+                "source": "src/proxy/index.ts"
+            }
+		]
+	},
+	"scripts": {
+		"build": "directus-extension build",
+		"dev": "directus-extension build -w --no-minify",
+		"link": "directus-extension link",
+		"validate": "directus-extension validate",
+		"add": "directus-extension add"
+	},
+	"devDependencies": {
+		"@directus/extensions-sdk": "17.0.4",
+		"@sb-lint/eslint-config-base": "^1.0.4",
+		"@sb-lint/eslint-config-ts": "^1.0.3",
+		"@sb-lint/stylelint-config-base": "^1.0.0",
+		"@stylistic/stylelint-plugin": "^4.0.0",
+		"@types/lodash": "^4.17.21",
+		"@types/node": "^25.0.3",
+		"eslint": "^9.39.2",
+		"eslint-plugin-vue": "^10.6.2",
+		"stylelint": "^16.26.1",
+		"stylelint-order": "^7.0.0",
+		"typescript": "^5.9.3",
+		"typescript-eslint": "^8.50.1",
+		"vue": "^3.5.26"
+	},
+	"dependencies": {
+		"lodash": "^4.17.21",
+		"vuedraggable": "^4.1.0"
+	}
+}
